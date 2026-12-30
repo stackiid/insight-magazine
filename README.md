@@ -4,7 +4,9 @@
 ![CSS3](https://img.shields.io/badge/CSS-3-1572B6)
 ![JavaScript](https://img.shields.io/badge/JavaScript-none-lightgrey)
 
-An editorial-style homepage for a fictional digital magazine covering technology, AI, design, and startups, built with static HTML5 and CSS3. The page recreates the layout patterns of a modern publication: a cover-story hero, a mixed-size featured grid, a scrolling news ticker, a content-plus-sidebar section, and a category browse grid.
+Insight is the homepage of a fictional digital magazine covering technology, design, startups, and culture. The issue opens with _The Intelligence Architects_, a cover story about the science of machine consciousness.
+
+The entire layout uses HTML and CSS, including the scrolling headlines, sticky sidebar, and responsive story grids.
 
 ## Live Demo
 
@@ -29,158 +31,136 @@ An editorial-style homepage for a fictional digital magazine covering technology
 
 ## Features
 
-- Sticky primary navigation with a date stamp, centered logo, search and bookmark icons, and a Subscribe button
-- Secondary category navigation row (Technology, Artificial Intelligence, Design, Startups, Hardware, Culture, Opinion, and a highlighted "This Week" link) that scrolls horizontally on narrow screens
-- Full-width cover-story hero with a gradient overlay, issue tag, headline, deck, byline, date, and read time
-- Featured grid with one large card beside two stacked smaller cards
-- Breaking-news ticker that scrolls continuously using a CSS keyframe animation on a duplicated content track, and pauses on hover
-- "Latest" article list with image, category, headline, summary, author, date, and read time
-- Sidebar with a numbered Trending list, an Editor's Pick card, and a newsletter signup block; the sidebar stays in view while scrolling on wide screens
-- "Explore" category grid with background images, headline callouts, and article counts for AI, Design, Startups, and Hardware
-- Multi-column footer with a tagline, social icons, three link groups, and legal links
-- Staggered fade-in entrance animations on the hero and cards
-- Reduced-motion support that shortens animations and transitions for users who request it
+- A sticky masthead with the issue date, a centered wordmark, and a topic bar that scrolls horizontally on narrow screens
+- A full-width cover photograph with a gradient behind the headline, summary, and byline
+- A featured grid that pairs one lead article with two smaller stories
+- A CSS news ticker that pauses when the pointer rests over the headlines
+- A reading column with article summaries beside a sticky sidebar for ranked stories and editorial picks
+- Four illustrated topic panels with article counts and headline links
+- Staggered entrances for the cover and cards, with shorter animations for readers who prefer reduced motion
 
 ## Page Sections
 
-| Order | Section    | Content                                                              |
-| ----- | ---------- | -------------------------------------------------------------------- |
-| 1     | Navigation | Date, logo, search, bookmark, Subscribe, category links              |
-| 2     | Hero       | Cover story: "The Intelligence Architects"                           |
-| 3     | Featured   | One large card and two small cards                                   |
-| 4     | Ticker     | Six breaking-news headlines, repeated for a seamless loop            |
-| 5     | Latest     | Four article rows and a Load More Stories button                     |
-| 6     | Sidebar    | Trending (five items), Editor's Pick, The Weekly Brief newsletter    |
-| 7     | Explore    | Four category blocks                                                 |
-| 8     | Footer     | Brand tagline, Topics, Company, and Readers link groups, legal links |
+| Order | Section     | Content                                                                      |
+| ----- | ----------- | ---------------------------------------------------------------------------- |
+| 1     | Navigation  | Masthead, reader controls, seven topics, and This Week                       |
+| 2     | Cover story | Issue number, headline, summary, author, date, and reading time              |
+| 3     | Featured    | A lead article and two supporting stories                                    |
+| 4     | Breaking    | Six headlines on a continuous loop                                           |
+| 5     | Latest      | Four article summaries and a Load More Stories button                        |
+| 6     | Sidebar     | Five trending stories, Editor's Pick, and The Weekly Brief                   |
+| 7     | Explore     | Artificial Intelligence, Design, Startups, and Hardware                      |
+| 8     | Footer      | Publication details, social links, Topics, Company, Readers, and legal links |
 
 ## Tech Stack
 
-| Category      | Technology                                                                                                      |
-| ------------- | --------------------------------------------------------------------------------------------------------------- |
-| Markup        | HTML5 with semantic elements (`nav`, `section`, `main`, `aside`, `article`, `footer`)                           |
-| Styling       | Hand-written CSS3 with custom properties, Grid, Flexbox, `clamp()`, keyframe animations, and `position: sticky` |
-| Fonts         | Google Fonts: Cormorant Garamond (serif) and Syne (sans-serif)                                                  |
-| Icons         | Font Awesome 6.5.0, loaded from cdnjs                                                                           |
-| Images        | Photographs loaded from Pexels URLs, plus a local favicon                                                       |
-| JavaScript    | None                                                                                                            |
-| Build tooling | None                                                                                                            |
+| Component   | Implementation                                                                     |
+| ----------- | ---------------------------------------------------------------------------------- |
+| Markup      | HTML5 with `nav`, `section`, `main`, `article`, `aside`, and `footer`              |
+| Styling     | CSS Grid, Flexbox, custom properties, `clamp()`, sticky positioning, and keyframes |
+| Type        | Cormorant Garamond and Syne from Google Fonts                                      |
+| Icons       | Font Awesome from cdnjs                                                            |
+| Photography | Pexels                                                                             |
+
+The page runs without JavaScript, a build step, or a backend.
 
 ## Project Structure
 
-```text
-insight-magazine/
-|-- assets/
-|   |-- favicon.png            # Browser tab icon
-|   `-- insight-magazine.png   # Full-page screenshot of the homepage
-|-- styles/
-|   `-- style.css              # All styles: tokens, layout, components, animations, responsive rules
-|-- index.html                 # Complete page markup
-`-- README.md
-```
+| Path                                                     | Purpose                                                       |
+| -------------------------------------------------------- | ------------------------------------------------------------- |
+| [index.html](index.html)                                 | Homepage content, search metadata, and sharing cards          |
+| [styles/style.css](styles/style.css)                     | Design tokens, components, animations, and responsive layouts |
+| `assets/favicon.png`                                     | Browser tab icon                                              |
+| `assets/insight-magazine.png`                            | Full-page screenshot for reference                            |
+| `assets/social-preview.jpg`                              | Cover artwork for shared links                                |
+| [sitemap.xml](sitemap.xml)                               | Public homepage URL                                           |
+| [robots.txt](robots.txt)                                 | Crawler directives and sitemap location for root hosting      |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                       | Change review and testing checklist                           |
+| [SUPPORT.md](SUPPORT.md)                                 | Troubleshooting and issue reports                             |
+| [docs/CONTENT_MANAGEMENT.md](docs/CONTENT_MANAGEMENT.md) | Editing the issue, stories, and ticker                        |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)                 | GitHub Pages setup and preview checks                         |
+| [LICENSE](LICENSE)                                       | MIT license terms                                             |
 
 ## Prerequisites
 
-- A modern web browser
-- An internet connection, because the fonts, icons, and photographs are loaded from external hosts
-- Optional: Python 3, if you want to serve the site through a local web server
+Use a modern browser with internet access to load the photographs, fonts, and icons. Python 3 is optional for local serving.
 
 ## Getting Started
 
-Clone the repository and move into it:
+Clone the repository or extract the ZIP and open the folder containing `index.html`.
 
 ```bash
 git clone https://github.com/stackiid/insight-magazine.git
 cd insight-magazine
 ```
 
-Open `index.html` directly in a browser, or serve the folder locally:
+Open `index.html` directly in a browser. To preview the site over HTTP, run the following command from the project folder.
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://localhost:8000`.
-
-There are no dependencies to install and no build step.
+Visit [the local homepage](http://127.0.0.1:8000/). Press `Ctrl+C` in the terminal to stop the server.
 
 ## Design System
 
-The stylesheet is organized into numbered sections, and its design tokens are declared as CSS custom properties on `:root`.
+The `:root` block in [styles/style.css](styles/style.css) defines the shared palette, typefaces, spacing, and motion.
 
-| Group      | Examples                                                                                                                                     |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Colors     | `--bg`, `--bg-alt`, `--surface`, `--ink-primary`, `--ink-secondary`, `--ink-muted`, `--accent`, `--accent-dark`, `--accent-warm`, `--border` |
-| Typography | `--font-serif` (Cormorant Garamond), `--font-sans` (Syne)                                                                                    |
-| Layout     | `--max-width` (1240px), `--gutter`, `--section-gap`                                                                                          |
-| Motion     | `--t-fast`, `--t-mid`, `--t-slow`                                                                                                            |
-| Depth      | `--shadow-sm`, `--shadow-md`, `--shadow-lg`, `--shadow-lift`                                                                                 |
+| Group      | Defaults                                                                         |
+| ---------- | -------------------------------------------------------------------------------- |
+| Color      | Warm paper (`#f7f3ec`), dark ink (`#0e0c0a`), and red accents (`#c8392b`)        |
+| Typography | Cormorant Garamond for the masthead and headlines, Syne for body copy and labels |
+| Layout     | 1,240 px maximum content width, 24 px gutters, and 72 px between sections        |
+| Motion     | `--t-fast`, `--t-mid`, and `--t-slow` set transition speeds                      |
+| Depth      | `--shadow-sm` through `--shadow-lg` and `--shadow-lift` control elevation        |
 
-Class names follow a block-element-modifier style, for example `card--large`, `article-row-cat--ai`, and `cat-block--design`. Each topic (AI, Design, Startups, Hardware) has its own category modifier class for color treatment.
+Size modifiers such as `card--large` determine layout. Topic modifiers such as `article-row-cat--design` and `cat-block--design` carry the same topic color across sections.
 
 ## Responsive Design
 
-The layout adapts at three max-width breakpoints:
-
-| Breakpoint          | Behavior                                                                                                                                                                                                 |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1100px and narrower | The sidebar narrows to 280px, the featured grid becomes two columns with the large card spanning both, the category grid becomes two columns, and the footer stacks with a three-column link area        |
-| 860px and narrower  | The date stamp is hidden, the hero height is reduced, the featured grid and the content-plus-sidebar layout become single columns, the sidebar is no longer sticky, and the footer links use two columns |
-| 600px and narrower  | Navigation padding and category link size shrink, the hero deck is hidden, article rows use a compact 100px image, the category grid becomes one column, and the footer bottom bar stacks                |
-
-The hero headline also scales fluidly with `clamp()`.
+| Viewport       | Layout                                                                                                                              |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Above 1,100 px | The large feature sits beside two stacked cards. Latest shares a row with a 320 px sidebar. Explore has four columns.               |
+| Up to 1,100 px | The large feature spans both columns above the smaller cards. The sidebar narrows to 280 px and Explore uses two columns.           |
+| Up to 860 px   | The date disappears from the masthead. Featured stacks vertically and the sidebar moves below Latest. Footer links use two columns. |
+| Up to 600 px   | The cover summary disappears, article thumbnails shrink to 100 × 72 px, and Explore becomes a single column.                        |
 
 ## Accessibility
 
-Implemented practices visible in the code:
+- The document declares English as its language and uses named landmarks, descriptive image alternatives, and machine-readable dates.
+- Icon links have accessible names. Decorative separators and icons use `aria-hidden`.
+- Keyboard users can focus cards, article rows, and trending items. The stylesheet highlights keyboard focus with `:focus-visible`.
+- The `prefers-reduced-motion` rule shortens transitions and limits animations to one brief pass.
 
-- `lang="en"` on the root element
-- Semantic landmarks with matching `aria-label` values, plus `role="navigation"` and `role="contentinfo"`
-- `aria-label` on icon-only links such as Search, Saved articles, and the social icons
-- `aria-hidden` on decorative icons and separators
-- Descriptive `alt` text on every image
-- `tabindex="0"` on cards, article rows, and trending items so they can be reached by keyboard
-- Visible `:focus-visible` styles for links, buttons, inputs, and focusable elements
-- A `prefers-reduced-motion` rule that shortens animations and transitions
-- `<time>` elements with `datetime` attributes for dates
-
-No accessibility audit or WCAG conformance level is claimed.
+The ticker pauses on hover. It has no dedicated pause control for keyboard or touch users.
 
 ## SEO
 
-The `<head>` of `index.html` contains:
+The canonical URL is [https://stackiid.github.io/insight-magazine/](https://stackiid.github.io/insight-magazine/). The sitemap lists this single page. The description identifies the site as a magazine demo.
 
-- A page title
-- A viewport meta tag
-- A favicon link
-
-The page does not include a meta description, Open Graph tags, a canonical URL, a sitemap, or `robots.txt`.
+Open Graph and X cards share a 2400 × 1260 JPEG. The JSON-LD describes the site and its homepage as `WebSite` and `WebPage`. See the [deployment guide](docs/DEPLOYMENT.md) for image checks and hosting details.
 
 ## Performance Considerations
 
-- The site ships no JavaScript and no build output
-- Article images below the hero use `loading="lazy"`, and the hero image uses `loading="eager"`
-- Google Fonts are requested with `preconnect` hints and `display=swap`
-- Images do not declare `width` and `height` attributes, so layout may shift while they load
-- `assets/insight-magazine.png` is a screenshot used only for documentation and is not loaded by the page
+- The browser requests the cover photograph eagerly and lazy-loads the other 12 photographs.
+- The page opens early connections to Google Fonts and uses `display=swap` so fallback text can appear while fonts load.
+- The stylesheet controls image dimensions. The `img` elements omit explicit width and height attributes.
+- The screenshot and sharing artwork are separate from the photographs displayed on the homepage.
 
 ## Known Limitations
 
-- Every link uses a `#` placeholder, including navigation, article, footer, and social links
-- The Subscribe button, Search and bookmark icons, Load More Stories button, and newsletter input are not connected to any functionality; the newsletter fields are not inside a `<form>` element
-- The date in the navigation bar ("Tuesday, May 5, 2026") is written directly into the markup
-- All articles, bylines, dates, statistics, and headlines are invented sample content, and several headlines name real companies and people; replace them before using the layout for anything public
-- The "Breaking" ticker is marked with `role="marquee"` and moves continuously, with no pause control other than hovering over it
-- Photographs depend on Pexels URLs and will not load without an internet connection
+- Headlines, bylines, dates, article counts, and rankings are sample content. Some stories mention real people and companies. Replace the fictional material before publishing it as reporting.
+- All page links point to `#`. Article pages, topic archives, search, saved stories, and pagination are outside the demo.
+- Subscribe and The Weekly Brief show the signup design. The page does not submit or store email addresses.
+- On narrow phones, the Subscribe button can extend past the right edge of the masthead.
+- The issue date and the ticker headlines stay the same until someone [edits the HTML](docs/CONTENT_MANAGEMENT.md).
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
-
-Copyright (c) 2026 Ubaid Ahmad
+[MIT License](LICENSE). Copyright © 2026 Ubaid Ahmad.
 
 ## Acknowledgements
 
-- Photographs from [Pexels](https://www.pexels.com)
-- Typefaces from [Google Fonts](https://fonts.google.com): Cormorant Garamond and Syne
-- Icons from [Font Awesome](https://fontawesome.com)
+- [Pexels](https://www.pexels.com) for photography
+- [Google Fonts](https://fonts.google.com) for Cormorant Garamond and Syne
+- [Font Awesome](https://fontawesome.com) for icons

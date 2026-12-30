@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /insight-magazine/
+
+Sitemap: https://stackiid.github.io/insight-magazine/sitemap.xml
